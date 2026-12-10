@@ -21,8 +21,15 @@ Every page's text, picture and document is kept the same. The live site and its 
 `site/assets-manifest.json` lists every picture and PDF with the original address it came from
 (Base44 media, Unsplash and the Base44 favicon). They are not in the repository yet, because the build
 machine could not reach those hosts. Run **Actions > Fetch original images > Run workflow** once: it
-downloads all 63 files into `site/images` and `site/documents` and commits them. After that the site
+downloads the files into `site/images` and `site/documents` and commits them. After that the site
 does not depend on Base44 at all.
+
+The workflow was run on 10 December 2026 and copied 58 of the 63 files, including all 7 PDFs.
+The other 5 are Unsplash photos that Unsplash no longer has (it answers "404 Not Found" for the exact
+addresses the live site uses), so they are already missing on the live site, which hides broken
+pictures and shows the dark background instead. This copy does the same. They are the top photos of
+Services, Track Order and Air Freight, and the photos of blog posts s5 and s9 (also on their Blog
+cards). Replacing them would be a change from the original, so it is left for a decision.
 
 The 7 PDFs are: AML Policy, Hong Kong audit reports 2023, 2024 and 2025, Prohibited Cargo Policy,
 Risk Assessment Policy and Sanctions Compliance Policy.
