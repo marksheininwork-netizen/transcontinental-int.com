@@ -1,0 +1,32 @@
+name: Preview deploy (GitHub Pages)
+# Run by hand once GitHub Pages is turned on for this repository
+# (Settings > Pages > Source: GitHub Actions). Builds a copy of site/ that
+# works under the project sub-path and deploys it.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build preview copy under the Pages sub-path
+        run: |
+          cp -r site _preview
+          python3 -I scripts/rebase.py _preview "${{ steps.pages.outputs.base_path }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _preview
+      - id: deployment
+        uses: actions/deploy-pages@v4

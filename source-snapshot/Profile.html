@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+
+*, ::after, ::before { box-sizing: border-box; border-width: 0px; border-style: solid; border-color: rgb(229, 231, 235); }
+
+::after, ::before { --tw-content: ''; }
+
+:host, html { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }
+
+body { margin: 0px; line-height: inherit; }
+
+hr { height: 0px; color: inherit; border-top-width: 1px; }
+
+abbr:where([title]) { text-decoration: underline dotted; }
+
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+
+a { color: inherit; text-decoration: inherit; }
+
+b, strong { font-weight: bolder; }
+
+code, kbd, pre, samp { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 1em; }
+
+small { font-size: 80%; }
+
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+
+sub { bottom: -0.25em; }
+
+sup { top: -0.5em; }
+
+table { text-indent: 0px; border-color: inherit; border-collapse: collapse; }
+
+button, input, optgroup, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0px; padding: 0px; }
+
+button, select { text-transform: none; }
+
+button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) { appearance: button; background-color: transparent; background-image: none; }
+
+progress { vertical-align: baseline; }
+
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+
+[type="search"] { appearance: textfield; outline-offset: -2px; }
+
+::-webkit-search-decoration { appearance: none; }
+
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+
+summary { display: list-item; }
+
+blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre { margin: 0px; }
+
+fieldset { margin: 0px; padding: 0px; }
+
+legend { padding: 0px; }
+
+menu, ol, ul { list-style: none; margin: 0px; padding: 0px; }
+
+dialog { padding: 0px; }
+
+textarea { resize: vertical; }
+
+input::placeholder, textarea::placeholder { opacity: 1; color: rgb(156, 163, 175); }
+
+[role="button"], button { cursor: pointer; }
+
+:disabled { cursor: default; }
+
+audio, canvas, embed, iframe, img, object, svg, video { display: block; vertical-align: middle; }
+
+img, video { max-width: 100%; height: auto; }
+
+[hidden]:where(:not([hidden="until-found"])) { display: none; }
+
+.pointer-events-none { pointer-events: none; }
+
+.fixed { position: fixed; }
+
+.absolute { position: absolute; }
+
+.relative { position: relative; }
+
+.inset-0 { inset: 0px; }
+
+.flex { display: flex; }
+
+.inline-flex { display: inline-flex; }
+
+.contents { display: contents; }
+
+.size-8 { width: 2rem; height: 2rem; }
+
+.size-20 { width: 5rem; height: 5rem; }
+
+.size-full { width: 100%; height: 100%; }
+
+.h-12 { height: 3rem; }
+
+.h-5 { height: 1.25rem; }
+
+.h-\[var\(--component-size-medium\)\] { height: var(--component-size-medium); }
+
+.h-px { height: 1px; }
+
+.min-h-screen { min-height: 100vh; }
+
+.w-12 { width: 3rem; }
+
+.w-full { width: 100%; }
+
+.w-5 { width: 1.25rem; }
+
+.min-w-0 { min-width: 0px; }
+
+.max-w-\[424px\] { max-width: 424px; }
+
+.flex-1 { flex: 1 1 0%; }
+
+.shrink-0 { flex-shrink: 0; }
+
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin { animation: 1s linear 0s infinite normal none running spin; }
+
+.cursor-pointer { cursor: pointer; }
+
+.select-none { user-select: none; }
+
+.flex-row { flex-direction: row; }
+
+.flex-col { flex-direction: column; }
+
+.items-center { align-items: center; }
+
+.justify-end { justify-content: flex-end; }
+
+.justify-center { justify-content: center; }
+
+.justify-between { justify-content: space-between; }
+
+.gap-\[2px\] { gap: 2px; }
+
+.gap-\[4px\] { gap: 4px; }
+
+.gap-\[6px\] { gap: 6px; }
+
+.gap-\[8px\] { gap: 8px; }
+
+.overflow-hidden { overflow: hidden; }
+
+.overflow-clip { overflow: clip; }
+
+.whitespace-nowrap { white-space: nowrap; }
+
+.rounded-full { border-radius: 9999px; }
+
+.rounded-\[var\(--btn-radius\)\] { border-radius: var(--btn-radius); }
+
+.rounded-\[var\(--radius-sm\)\] { border-radius: var(--radius-sm); }
+
+.rounded-lg { border-radius: 0.5rem; }
+
+.rounded-md { border-radius: 0.375rem; }
+
+.border-4 { border-width: 4px; }
+
+.border-\[length\:var\(--bw-regular\)\] { border-width: var(--bw-regular); }
+
+.border-solid { border-style: solid; }
+
+.border-none { border-style: none; }
+
+.border-gray-200 { --tw-border-opacity: 1; border-color: rgb(229 231 235 / var(--tw-border-opacity, 1)); }
+
+.border-\[color\:var\(--btn-bd\)\] { border-color: var(--btn-bd); }
+
+.border-\[color\:var\(--card-border\)\] { border-color: var(--card-border); }
+
+.border-\[color\:var\(--sem-input-border-default\)\] { border-color: var(--sem-input-border-default); }
+
+.border-t-black { --tw-border-opacity: 1; border-top-color: rgb(0 0 0 / var(--tw-border-opacity, 1)); }
+
+.bg-\[var\(--sem-surface-surface-standard\)\] { background-color: var(--sem-surface-surface-standard); }
+
+.bg-\[var\(--btn-bg\)\] { background-color: var(--btn-bg); }
+
+.bg-\[var\(--card-bg\)\] { background-color: var(--card-bg); }
+
+.bg-\[var\(--sem-input-fill-default\)\] { background-color: var(--sem-input-fill-default); }
+
+.bg-\[var\(--sep-color\)\] { background-color: var(--sep-color); }
+
+.bg-transparent { background-color: transparent; }
+
+.bg-\[length\:1336px_1336px\] { background-size: 1336px 1336px; }
+
+.object-cover { object-fit: cover; }
+
+.p-0 { padding: 0px; }
+
+.px-\[12px\] { padding-left: 12px; padding-right: 12px; }
+
+.py-\[8px\] { padding-top: 8px; padding-bottom: 8px; }
+
+.text-center { text-align: center; }
+
+.align-baseline { vertical-align: baseline; }
+
+.text-\[14px\] { font-size: 14px; }
+
+.font-medium { font-weight: 500; }
+
+.leading-\[18px\] { line-height: 18px; }
+
+.\!text-\[color\:var\(--tb-color\)\] { color: var(--tb-color) !important; }
+
+.text-\[color\:var\(--btn-text\)\] { color: var(--btn-text); }
+
+.text-\[var\(--sem-text-icon-primary\)\] { color: var(--sem-text-icon-primary); }
+
+.underline { text-decoration-line: underline; }
+
+.underline-offset-2 { text-underline-offset: 2px; }
+
+.mix-blend-overlay { mix-blend-mode: overlay; }
+
+.outline-none { outline: transparent solid 2px; outline-offset: 2px; }
+
+.transition-\[background-color\,border-color\,box-shadow\] { transition-property: background-color, border-color, box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+.ease-\[var\(--ease-in-out\)\] { transition-timing-function: var(--ease-in-out); }
+
+.\[mask-image\:conic-gradient\(from_90deg\,transparent\,black_85\%\,transparent_85\%\)\] { mask-image: conic-gradient(from 90deg, transparent, black 85%, transparent 85%); }
+
+.placeholder\:text-\[var\(--sem-text-icon-text-placeholder\)\]::placeholder { color: var(--sem-text-icon-text-placeholder); }
+
+.focus-within\:border-\[color\:var\(--sem-input-border-focus\)\]:focus-within { border-color: var(--sem-input-border-focus); }
+
+.focus-within\:bg-\[var\(--sem-input-fill-focus\)\]:focus-within { background-color: var(--sem-input-fill-focus); }
+
+.hover\:border-\[color\:var\(--btn-bd-h\)\]:hover { border-color: var(--btn-bd-h); }
+
+.hover\:border-\[color\:var\(--sem-input-border-hover\)\]:hover { border-color: var(--sem-input-border-hover); }
+
+.hover\:bg-\[var\(--btn-bg-h\)\]:hover { background-color: var(--btn-bg-h); }
+
+.hover\:bg-\[var\(--sem-input-fill-hover\)\]:hover { background-color: var(--sem-input-fill-hover); }
+
+.hover\:\!text-\[color\:var\(--tb-color-hover\)\]:hover { color: var(--tb-color-hover) !important; }
+
+.focus-within\:hover\:border-\[color\:var\(--sem-input-border-focus\)\]:hover:focus-within { border-color: var(--sem-input-border-focus); }
+
+.focus-within\:hover\:bg-\[var\(--sem-input-fill-focus\)\]:hover:focus-within { background-color: var(--sem-input-fill-focus); }
+
+.focus-visible\:border-\[color\:var\(--btn-bd-f\)\]:focus-visible { border-color: var(--btn-bd-f); }
+
+.focus-visible\:\!text-\[color\:var\(--tb-color-active\)\]:focus-visible { color: var(--tb-color-active) !important; }
+
+.focus-visible\:shadow-\[shadow\:var\(--btn-focus-ring\)\]:focus-visible { --tw-shadow: var(--btn-focus-ring); --tw-shadow-colored: var(--btn-focus-ring); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.focus-visible\:shadow-\[shadow\:var\(--tb-focus-ring\)\]:focus-visible { --tw-shadow: var(--tb-focus-ring); --tw-shadow-colored: var(--tb-focus-ring); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.focus-visible\:outline-none:focus-visible { outline: transparent solid 2px; outline-offset: 2px; }
+
+.active\:border-\[color\:var\(--btn-bd-a\)\]:active { border-color: var(--btn-bd-a); }
+
+.active\:bg-\[var\(--btn-bg-a\)\]:active { background-color: var(--btn-bg-a); }
+
+.disabled\:pointer-events-none:disabled { pointer-events: none; }
+
+.disabled\:cursor-default:disabled { cursor: default; }
+
+.disabled\:border-\[color\:var\(--btn-bd-d\)\]:disabled { border-color: var(--btn-bd-d); }
+
+.disabled\:bg-\[var\(--btn-bg-d\)\]:disabled { background-color: var(--btn-bg-d); }
+
+.disabled\:\!text-\[color\:var\(--sem-text-icon-disabled\)\]:disabled { color: var(--sem-text-icon-disabled) !important; }
+
+.disabled\:text-\[color\:var\(--sem-text-icon-disabled\)\]:disabled { color: var(--sem-text-icon-disabled); }
+
+.disabled\:shadow-none:disabled { --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.\[\&_svg\]\:pointer-events-none svg { pointer-events: none; }
+
+.\[\&_svg\]\:size-\[18px\] svg { width: 18px; height: 18px; }
+
+.\[\&_svg\]\:shrink-0 svg { flex-shrink: 0; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+@keyframes go2264125279 { 
+  0% { transform: scale(0) rotate(45deg); opacity: 0; }
+  100% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+
+@keyframes go3020080000 { 
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes go463499852 { 
+  0% { transform: scale(0) rotate(90deg); opacity: 0; }
+  100% { transform: scale(1) rotate(90deg); opacity: 1; }
+}
+
+@keyframes go1268368563 { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes go1310225428 { 
+  0% { transform: scale(0) rotate(45deg); opacity: 0; }
+  100% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+
+@keyframes go651618207 { 
+  0% { height: 0px; width: 0px; opacity: 0; }
+  40% { height: 0px; width: 6px; opacity: 1; }
+  100% { opacity: 1; height: 10px; }
+}
+
+@keyframes go901347462 { 
+  0% { transform: scale(0.6); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.go4109123758 { z-index: 9999; }
+
+.go4109123758 > * { pointer-events: auto; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+[data-sonner-toaster][dir="ltr"], html[dir="ltr"] { --toast-icon-margin-start: -3px; --toast-icon-margin-end: 4px; --toast-svg-margin-start: -1px; --toast-svg-margin-end: 0px; --toast-button-margin-start: auto; --toast-button-margin-end: 0; --toast-close-button-start: 0; --toast-close-button-end: unset; --toast-close-button-transform: translate(-35%, -35%); }
+
+[data-sonner-toaster][dir="rtl"], html[dir="rtl"] { --toast-icon-margin-start: 4px; --toast-icon-margin-end: -3px; --toast-svg-margin-start: 0px; --toast-svg-margin-end: -1px; --toast-button-margin-start: 0; --toast-button-margin-end: auto; --toast-close-button-start: unset; --toast-close-button-end: 0; --toast-close-button-transform: translate(35%, -35%); }
+
+[data-sonner-toaster] { position: fixed; width: var(--width); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; --gray1: hsl(0, 0%, 99%); --gray2: hsl(0, 0%, 97.3%); --gray3: hsl(0, 0%, 95.1%); --gray4: hsl(0, 0%, 93%); --gray5: hsl(0, 0%, 90.9%); --gray6: hsl(0, 0%, 88.7%); --gray7: hsl(0, 0%, 85.8%); --gray8: hsl(0, 0%, 78%); --gray9: hsl(0, 0%, 56.1%); --gray10: hsl(0, 0%, 52.3%); --gray11: hsl(0, 0%, 43.5%); --gray12: hsl(0, 0%, 9%); --border-radius: 8px; box-sizing: border-box; padding: 0px; margin: 0px; list-style: none; outline: 0px; z-index: 999999999; transition: transform 0.4s; }
+
+@media (hover: none) and (pointer: coarse) {
+  [data-sonner-toaster][data-lifted="true"] { transform: none; }
+}
+
+[data-sonner-toaster][data-x-position="right"] { right: var(--offset-right); }
+
+[data-sonner-toaster][data-x-position="left"] { left: var(--offset-left); }
+
+[data-sonner-toaster][data-x-position="center"] { left: 50%; transform: translateX(-50%); }
+
+[data-sonner-toaster][data-y-position="top"] { top: var(--offset-top); }
+
+[data-sonner-toaster][data-y-position="bottom"] { bottom: var(--offset-bottom); }
+
+[data-sonner-toast] { --y: translateY(100%); --lift-amount: calc(var(--lift) * var(--gap)); z-index: var(--z-index); position: absolute; opacity: 0; transform: var(--y); touch-action: none; transition: transform 0.4s, opacity 0.4s, height 0.4s, box-shadow 0.2s; box-sizing: border-box; outline: 0px; overflow-wrap: anywhere; }
+
+[data-sonner-toast][data-styled="true"] { padding: 16px; background: var(--normal-bg); border: 1px solid var(--normal-border); color: var(--normal-text); border-radius: var(--border-radius); box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px; width: var(--width); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+
+[data-sonner-toast]:focus-visible { box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px, rgba(0, 0, 0, 0.2) 0px 0px 0px 2px; }
+
+[data-sonner-toast][data-y-position="top"] { top: 0px; --y: translateY(-100%); --lift: 1; --lift-amount: calc(1 * var(--gap)); }
+
+[data-sonner-toast][data-y-position="bottom"] { bottom: 0px; --y: translateY(100%); --lift: -1; --lift-amount: calc(var(--lift) * var(--gap)); }
+
+[data-sonner-toast][data-styled="true"] [data-description] { font-weight: 400; line-height: 1.4; color: rgb(63, 63, 63); }
+
+[data-rich-colors="true"][data-sonner-toast][data-styled="true"] [data-description] { color: inherit; }
+
+[data-sonner-toaster][data-sonner-theme="dark"] [data-description] { color: rgb(232, 232, 232); }
+
+[data-sonner-toast][data-styled="true"] [data-title] { font-weight: 500; line-height: 1.5; color: inherit; }
+
+[data-sonner-toast][data-styled="true"] [data-icon] { display: flex; height: 16px; width: 16px; position: relative; justify-content: flex-start; align-items: center; flex-shrink: 0; margin-left: var(--toast-icon-margin-start); margin-right: var(--toast-icon-margin-end); }
+
+[data-sonner-toast][data-promise="true"] [data-icon] > svg { opacity: 0; transform: scale(0.8); transform-origin: center center; animation: 0.3s ease 0s 1 normal forwards running sonner-fade-in; }
+
+[data-sonner-toast][data-styled="true"] [data-icon] > * { flex-shrink: 0; }
+
+[data-sonner-toast][data-styled="true"] [data-icon] svg { margin-left: var(--toast-svg-margin-start); margin-right: var(--toast-svg-margin-end); }
+
+[data-sonner-toast][data-styled="true"] [data-content] { display: flex; flex-direction: column; gap: 2px; }
+
+[data-sonner-toast][data-styled="true"] [data-button] { border-radius: 4px; padding-left: 8px; padding-right: 8px; height: 24px; font-size: 12px; color: var(--normal-bg); background: var(--normal-text); margin-left: var(--toast-button-margin-start); margin-right: var(--toast-button-margin-end); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-weight: 500; cursor: pointer; outline: 0px; display: flex; align-items: center; flex-shrink: 0; transition: opacity 0.4s, box-shadow 0.2s; }
+
+[data-sonner-toast][data-styled="true"] [data-button]:focus-visible { box-shadow: rgba(0, 0, 0, 0.4) 0px 0px 0px 2px; }
+
+[data-sonner-toast][data-styled="true"] [data-button]:first-of-type { margin-left: var(--toast-button-margin-start); margin-right: var(--toast-button-margin-end); }
+
+[data-sonner-toast][data-styled="true"] [data-cancel] { color: var(--normal-text); background: rgba(0, 0, 0, 0.08); }
+
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast][data-styled="true"] [data-cancel] { background: rgba(255, 255, 255, 0.3); }
+
+[data-sonner-toast][data-styled="true"] [data-close-button] { position: absolute; left: var(--toast-close-button-start); right: var(--toast-close-button-end); top: 0px; height: 20px; width: 20px; display: flex; justify-content: center; align-items: center; padding: 0px; color: var(--gray12); background: var(--normal-bg); border: 1px solid var(--gray4); transform: var(--toast-close-button-transform); border-radius: 50%; cursor: pointer; z-index: 1; transition: opacity 0.1s, background 0.2s, border-color 0.2s; }
+
+[data-sonner-toast][data-styled="true"] [data-close-button]:focus-visible { box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px, rgba(0, 0, 0, 0.2) 0px 0px 0px 2px; }
+
+[data-sonner-toast][data-styled="true"] [data-disabled="true"] { cursor: not-allowed; }
+
+[data-sonner-toast][data-styled="true"]:hover [data-close-button]:hover { background: var(--gray2); border-color: var(--gray5); }
+
+[data-sonner-toast][data-swiping="true"]::before { content: ""; position: absolute; left: -100%; right: -100%; height: 100%; z-index: -1; }
+
+[data-sonner-toast][data-y-position="top"][data-swiping="true"]::before { bottom: 50%; transform: scaleY(3) translateY(50%); }
+
+[data-sonner-toast][data-y-position="bottom"][data-swiping="true"]::before { top: 50%; transform: scaleY(3) translateY(-50%); }
+
+[data-sonner-toast][data-swiping="false"][data-removed="true"]::before { content: ""; position: absolute; inset: 0px; transform: scaleY(2); }
+
+[data-sonner-toast][data-expanded="true"]::after { content: ""; position: absolute; left: 0px; height: calc(var(--gap) + 1px); bottom: 100%; width: 100%; }
+
+[data-sonner-toast][data-mounted="true"] { --y: translateY(0); opacity: 1; }
+
+[data-sonner-toast][data-expanded="false"][data-front="false"] { --scale: var(--toasts-before) * 0.05 + 1; --y: translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale))); height: var(--front-toast-height); }
+
+[data-sonner-toast] > * { transition: opacity 0.4s; }
+
+[data-sonner-toast][data-x-position="right"] { right: 0px; }
+
+[data-sonner-toast][data-x-position="left"] { left: 0px; }
+
+[data-sonner-toast][data-expanded="false"][data-front="false"][data-styled="true"] > * { opacity: 0; }
+
+[data-sonner-toast][data-visible="false"] { opacity: 0; pointer-events: none; }
+
+[data-sonner-toast][data-mounted="true"][data-expanded="true"] { --y: translateY(calc(var(--lift) * var(--offset))); height: var(--initial-height); }
+
+[data-sonner-toast][data-removed="true"][data-front="true"][data-swipe-out="false"] { --y: translateY(calc(var(--lift) * -100%)); opacity: 0; }
+
+[data-sonner-toast][data-removed="true"][data-front="false"][data-swipe-out="false"][data-expanded="true"] { --y: translateY(calc(var(--lift) * var(--offset) + var(--lift) * -100%)); opacity: 0; }
+
+[data-sonner-toast][data-removed="true"][data-front="false"][data-swipe-out="false"][data-expanded="false"] { --y: translateY(40%); opacity: 0; transition: transform 0.5s, opacity 0.2s; }
+
+[data-sonner-toast][data-removed="true"][data-front="false"]::before { height: calc(var(--initial-height) + 20%); }
+
+[data-sonner-toast][data-swiping="true"] { transform: var(--y) translateY(var(--swipe-amount-y,0)) translateX(var(--swipe-amount-x,0)); transition: none; }
+
+[data-sonner-toast][data-swiped="true"] { user-select: none; }
+
+[data-sonner-toast][data-swipe-out="true"][data-y-position="bottom"], [data-sonner-toast][data-swipe-out="true"][data-y-position="top"] { animation-duration: 0.2s; animation-timing-function: ease-out; animation-fill-mode: forwards; }
+
+[data-sonner-toast][data-swipe-out="true"][data-swipe-direction="left"] { animation-name: swipe-out-left; }
+
+[data-sonner-toast][data-swipe-out="true"][data-swipe-direction="right"] { animation-name: swipe-out-right; }
+
+[data-sonner-toast][data-swipe-out="true"][data-swipe-direction="up"] { animation-name: swipe-out-up; }
+
+[data-sonner-toast][data-swipe-out="true"][data-swipe-direction="down"] { animation-name: swipe-out-down; }
+
+@keyframes swipe-out-left { 
+  0% { transform: var(--y) translateX(var(--swipe-amount-x)); opacity: 1; }
+  100% { transform: var(--y) translateX(calc(var(--swipe-amount-x) - 100%)); opacity: 0; }
+}
+
+@keyframes swipe-out-right { 
+  0% { transform: var(--y) translateX(var(--swipe-amount-x)); opacity: 1; }
+  100% { transform: var(--y) translateX(calc(var(--swipe-amount-x) + 100%)); opacity: 0; }
+}
+
+@keyframes swipe-out-up { 
+  0% { transform: var(--y) translateY(var(--swipe-amount-y)); opacity: 1; }
+  100% { transform: var(--y) translateY(calc(var(--swipe-amount-y) - 100%)); opacity: 0; }
+}
+
+@keyframes swipe-out-down { 
+  0% { transform: var(--y) translateY(var(--swipe-amount-y)); opacity: 1; }
+  100% { transform: var(--y) translateY(calc(var(--swipe-amount-y) + 100%)); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  [data-sonner-toaster] { position: fixed; right: var(--mobile-offset-right); left: var(--mobile-offset-left); width: 100%; }
+  [data-sonner-toaster][dir="rtl"] { left: calc(var(--mobile-offset-left) * -1); }
+  [data-sonner-toaster] [data-sonner-toast] { left: 0px; right: 0px; width: calc(100% - var(--mobile-offset-left) * 2); }
+  [data-sonner-toaster][data-x-position="left"] { left: var(--mobile-offset-left); }
+  [data-sonner-toaster][data-y-position="bottom"] { bottom: var(--mobile-offset-bottom); }
+  [data-sonner-toaster][data-y-position="top"] { top: var(--mobile-offset-top); }
+  [data-sonner-toaster][data-x-position="center"] { left: var(--mobile-offset-left); right: var(--mobile-offset-right); transform: none; }
+}
+
+[data-sonner-toaster][data-sonner-theme="light"] { --normal-bg: #fff; --normal-border: var(--gray4); --normal-text: var(--gray12); --success-bg: hsl(143, 85%, 96%); --success-border: hsl(145, 92%, 87%); --success-text: hsl(140, 100%, 27%); --info-bg: hsl(208, 100%, 97%); --info-border: hsl(221, 91%, 93%); --info-text: hsl(210, 92%, 45%); --warning-bg: hsl(49, 100%, 97%); --warning-border: hsl(49, 91%, 84%); --warning-text: hsl(31, 92%, 45%); --error-bg: hsl(359, 100%, 97%); --error-border: hsl(359, 100%, 94%); --error-text: hsl(360, 100%, 45%); }
+
+[data-sonner-toaster][data-sonner-theme="light"] [data-sonner-toast][data-invert="true"] { --normal-bg: #000; --normal-border: hsl(0, 0%, 20%); --normal-text: var(--gray1); }
+
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast][data-invert="true"] { --normal-bg: #fff; --normal-border: var(--gray3); --normal-text: var(--gray12); }
+
+[data-sonner-toaster][data-sonner-theme="dark"] { --normal-bg: #000; --normal-bg-hover: hsl(0, 0%, 12%); --normal-border: hsl(0, 0%, 20%); --normal-border-hover: hsl(0, 0%, 25%); --normal-text: var(--gray1); --success-bg: hsl(150, 100%, 6%); --success-border: hsl(147, 100%, 12%); --success-text: hsl(150, 86%, 65%); --info-bg: hsl(215, 100%, 6%); --info-border: hsl(223, 43%, 17%); --info-text: hsl(216, 87%, 65%); --warning-bg: hsl(64, 100%, 6%); --warning-border: hsl(60, 100%, 9%); --warning-text: hsl(46, 87%, 65%); --error-bg: hsl(358, 76%, 10%); --error-border: hsl(357, 89%, 16%); --error-text: hsl(358, 100%, 81%); }
+
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast] [data-close-button] { background: var(--normal-bg); border-color: var(--normal-border); color: var(--normal-text); }
+
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast] [data-close-button]:hover { background: var(--normal-bg-hover); border-color: var(--normal-border-hover); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="success"] { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="success"] [data-close-button] { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="info"] { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="info"] [data-close-button] { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="warning"] { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="warning"] [data-close-button] { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="error"] { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+[data-rich-colors="true"][data-sonner-toast][data-type="error"] [data-close-button] { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+.sonner-loading-wrapper { --size: 16px; height: var(--size); width: var(--size); position: absolute; inset: 0px; z-index: 10; }
+
+.sonner-loading-wrapper[data-visible="false"] { transform-origin: center center; animation: 0.2s ease 0s 1 normal forwards running sonner-fade-out; }
+
+.sonner-spinner { position: relative; top: 50%; left: 50%; height: var(--size); width: var(--size); }
+
+.sonner-loading-bar { animation: 1.2s linear 0s infinite normal none running sonner-spin; background: var(--gray11); border-radius: 6px; height: 8%; left: -10%; position: absolute; top: -3.9%; width: 24%; }
+
+.sonner-loading-bar:first-child { animation-delay: -1.2s; transform: rotate(0.0001deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(2) { animation-delay: -1.1s; transform: rotate(30deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(3) { animation-delay: -1s; transform: rotate(60deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(4) { animation-delay: -0.9s; transform: rotate(90deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(5) { animation-delay: -0.8s; transform: rotate(120deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(6) { animation-delay: -0.7s; transform: rotate(150deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(7) { animation-delay: -0.6s; transform: rotate(180deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(8) { animation-delay: -0.5s; transform: rotate(210deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(9) { animation-delay: -0.4s; transform: rotate(240deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(10) { animation-delay: -0.3s; transform: rotate(270deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(11) { animation-delay: -0.2s; transform: rotate(300deg) translate(146%); }
+
+.sonner-loading-bar:nth-child(12) { animation-delay: -0.1s; transform: rotate(330deg) translate(146%); }
+
+@keyframes sonner-fade-in { 
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sonner-fade-out { 
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes sonner-spin { 
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion) {
+  .sonner-loading-bar, [data-sonner-toast], [data-sonner-toast] > * { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+}
+
+.sonner-loader { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transform-origin: center center; transition: opacity 0.2s, transform 0.2s; }
+
+.sonner-loader[data-visible="false"] { opacity: 0; transform: scale(0.8) translate(-50%, -50%); }</style>
+  <script>
+   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();
+  </script>
+  <script>
+   self["MonacoEnvironment"] = (function (paths) {
+          return {
+            globalAPI: false,
+            getWorkerUrl : function (moduleId, label) {
+              var result =  paths[label];
+              if (/^((http:)|(https:)|(file:)|(\/\/))/.test(result)) {
+                var currentUrl = String(window.location);
+                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);
+                if (result.substring(0, currentOrigin.length) !== currentOrigin) {
+                  var js = '/*' + label + '*/importScripts("' + result + '");';
+                  var blob = new Blob([js], { type: 'application/javascript' });
+                  return URL.createObjectURL(blob);
+                }
+              }
+              return result;
+            }
+          };
+        })({
+  "editorWorkerService": "/monacoeditorwork/editor.worker.bundle.js",
+  "typescript": "/monacoeditorwork/ts.worker.bundle.js",
+  "json": "/monacoeditorwork/json.worker.bundle.js",
+  "css": "/monacoeditorwork/css.worker.bundle.js",
+  "html": "/monacoeditorwork/html.worker.bundle.js",
+  "javascript": "/monacoeditorwork/ts.worker.bundle.js",
+  "less": "/monacoeditorwork/css.worker.bundle.js",
+  "scss": "/monacoeditorwork/css.worker.bundle.js",
+  "handlebars": "/monacoeditorwork/html.worker.bundle.js",
+  "razor": "/monacoeditorwork/html.worker.bundle.js"
+});
+  </script>
+  <!-- Runtime config — must execute before the Vite module scripts read
+         window.__APP_CONFIG__. `defer` keeps that order (deferred classic
+         scripts and module scripts run in document order after parsing) while
+         unblocking the HTML parser, so asset preloads start immediately
+         instead of stalling ~160ms (p75) on this API round trip.
+         Back on the .js path: Render's extension-keyed edge cache rule twice
+         pinned a wrong body under this URL despite `no-store` (2026-08-20 and
+         2026-08-24); Render has since removed that cache rule for us, so the
+         suffix is safe again. If poisoning recurs: bump the `?v=` cache key,
+         or switch the src to the extension-less /api/frontend-config route
+         (kept serving as an escape hatch). -->
+  <script defer="" src="https://transcontinental-int.com/api/frontend-config.js?v=3">
+  </script>
+  
+  <!-- Platform favicon: a real multi-size ICO (16/32/48) of the current sun
+         mark, served from public/. This is the ONLY rel="icon" link, and it
+         must stay that way — App.js rewrites the first match for backoffice.
+         Crawlers and link scrapers read this tag (and probe /favicon.ico
+         directly) with no JS, so the brand has to be correct statically. -->
+  <link href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6999ba31bb554c0d4cf500cc/e38757829_Screenshot2026-02-24at50143PM.png" rel="icon" sizes="any">
+  <script>
+   // Pre-paint theme stamp for the Appearance (appearance-themes) cohort: on
+      // a hard load the theme is applied by React (AppearanceThemeApplier) only after
+      // auth resolves, so the document boots light — a white flash,
+      // then light route skeletons (the FOUC this removes). AppearanceThemeApplier
+      // persists 'appearance-theme-applied' only while the feature is active,
+      // so every other cohort (flag-off, native, backoffice, runtime apps)
+      // never sets it and this stays a no-op. React stays the source of truth
+      // after mount: AppearanceThemeApplier
+      // re-applies or clears these exact attributes. Keys must stay byte-identical
+      // with components/settings/useAppearanceTheme.ts — BOOT_STAMP_CONTRACT there is
+      // asserted against this file by useAppearanceTheme.spec.ts, so update both.
+      //
+      // Kill-switch caveat: the marker is written while the feature is active and
+      // only cleared once /me resolves. On the FIRST load after a user loses the
+      // flag — or after the kill switch is flipped mid-incident — this still
+      // stamps dark, then React settles to light: one dark→light flash, which
+      // self-heals from the next load on. Flipping the switch does not repaint
+      // already-open tabs pre-paint; it collapses them on their next load.
+      try {
+        if ((localStorage.getItem('appearance-theme-applied') || localStorage.getItem('demo-display-theme-applied')) === '1') {
+          var appearanceTheme = localStorage.getItem('appearance-theme') || localStorage.getItem('demo-display-theme');
+          var appearanceDark = appearanceTheme === 'dark' ||
+            (appearanceTheme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (appearanceDark) {
+            var appearanceRoot = document.documentElement;
+            appearanceRoot.setAttribute('data-ds', 'base44');
+            appearanceRoot.setAttribute('data-theme', 'dark');
+            appearanceRoot.classList.add('dark');
+            // Kill the pre-CSS white document flash; the app paints over it.
+            appearanceRoot.style.backgroundColor = '#09090b';
+          }
+        }
+      } catch (e) {}
+      // Pre-paint stamp for the `type-scale-15` text trial, so its sizes don't step in after /me loads.
+      // TypeScaleApplier writes and clears the key; its spec asserts these literals.
+      try {
+        if (localStorage.getItem('type-scale') === '15') document.documentElement.setAttribute('data-type-scale', '15');
+      } catch (e) {}
+  </script>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <meta content="#000000" name="theme-color">
+  <meta content="Your all-in-one platform for international trade, connecting you with services, logistics, and market insights." name="description">
+  <meta content="yes" name="mobile-web-app-capable">
+  <meta content="black" name="apple-mobile-web-app-status-bar-style">
+  <meta content="Transcontinental" name="apple-mobile-web-app-title">
+  <link href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6999ba31bb554c0d4cf500cc/e38757829_Screenshot2026-02-24at50143PM.png" rel="apple-touch-icon" sizes="180x180">
+  <link href="https://transcontinental-int.com/manifest.json" rel="manifest">
+  <title>
+   Transcontinental
+  </title>
+  <!-- Open Graph / Facebook -->
+  <meta content="website" property="og:type">
+  <meta content="https://transcontinental-int.com/login?from_url=https%3A%2F%2Ftranscontinental-int.com%2FProfile" property="og:url">
+  <meta content="Transcontinental" property="og:title">
+  <meta content="Transcontinental" property="og:site_name">
+  <meta content="Your all-in-one platform for international trade, connecting you with services, logistics, and market insights." property="og:description">
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/6999ba31bb554c0d4cf500cc/e38757829_Screenshot2026-02-24at50143PM.png?width=1200&amp;height=630&amp;resize=contain" property="og:image">
+  <meta content="1200" property="og:image:width">
+  <meta content="630" property="og:image:height">
+  <meta content="Base44 link preview" property="og:image:alt">
+  <!-- Twitter -->
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="https://transcontinental-int.com/login?from_url=https%3A%2F%2Ftranscontinental-int.com%2FProfile" name="twitter:url">
+  <meta content="Transcontinental" name="twitter:title">
+  <meta content="Your all-in-one platform for international trade, connecting you with services, logistics, and market insights." name="twitter:description">
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/6999ba31bb554c0d4cf500cc/e38757829_Screenshot2026-02-24at50143PM.png?width=1200&amp;height=630&amp;resize=contain" name="twitter:image">
+  <meta content="Base44 link preview" name="twitter:image:alt">
+  <script crossorigin="" src="https://transcontinental-int.com/static/index-DHMdDR-C.js" type="module">
+  </script>
+  <link crossorigin="" href="https://transcontinental-int.com/static/rolldown-runtime-C0FnF6B9.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/runtime-BX3YRxUz.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/backend-nvZHMd5a.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/preload-helper-BZ1Pz5am.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/vendor-react-CF5VS1MS.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/vendor-data-DR7PNEwx.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/errorReporting-DKhWGYLk.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/i18n-C3cYtTFj.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/mixpanelUtils-C-zU0-Y8.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/tokenManager-BVj3XmWw.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/I18nProvider-CvRFRVzF.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/dist-D3Q-5lDG.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/vendor-utils-Dlbd70xy.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/markupEdit-BM083F6C.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/use-toast-CbrMteiJ.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/bridge-Cq_Szqk4.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/axiosClient-CrJ3IYlB.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/base--_NxSA0s.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/AuthAPI-CCJ3nf8s.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/useDesignSystem-BBai3rjf.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/logoutReturnPath-HjtsxsFd.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/AuthContext-BJMA4ela.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/vendor-ui-D3XWr_5N.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/create-zustand-store-BdNuK-pP.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/persist-to-storage-Cj5rMj2H.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/actions.middleware-D_eRWZoy.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/useHideNativeBottomTabs-yo2PmrD8.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/native-mobile-app-CZx-d0si.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/WorkspaceAPI-DwEiKu9M.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/useWorkspaceUnlockState-Cg67Ec9B.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/staffAccessBlock-Dd8dVgvm.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/WorkspaceContext-cVRDojZM.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/prop-types-D9WxI36-.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/esm-MnX2gDOf.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/use-mobile-Bp4BT67v.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/desktopShell-DMSSPOiQ.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/react-BTvg8g57.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/useFeatureFlags-DTIN4-L6.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/shared-a6500b1b-R9RqJK2n.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/moment-CbrR2L3o.js" rel="modulepreload">
+  <link crossorigin="" href="https://transcontinental-int.com/static/index-Cs1cw8M7.css" rel="stylesheet">
+  <meta content="436c2e6ef86ab8030b3d6885c6db603b65cd1e8e" name="bundle-commit">
+  <script id="base44-runtime-tailwind-config">
+   window.tailwind = window.tailwind || {}; window.tailwind.config = { darkMode: 'class' };
+  </script>
+  <script id="base44-runtime-tailwind-cdn" src="https://cdn.tailwindcss.com/">
+  </script>
+  <meta content="on" name="base44-analytics">
+  <script id="b44-consent-listener">
+   (function () {
+  if (window.__b44Consent) return;
+  var state = {};
+  var listeners = [];
+  function notify(listener) {
+    try {
+      (state[listener.category] === "granted" ? listener.grant : listener.revoke)();
+    } catch (e) {}
+  }
+  function read(entry) {
+    if (!entry || entry[0] !== "consent" || entry[1] !== "update" || !entry[2]) return;
+    for (var category in entry[2]) {
+      state[category] = entry[2][category];
+      for (var i = 0; i < listeners.length; i++) {
+        if (listeners[i].category === category) notify(listeners[i]);
+      }
+    }
+  }
+  var dataLayer = (window.dataLayer = window.dataLayer || []);
+  // The banner may have restored the visitor's saved choice before this script ran.
+  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);
+  var push = dataLayer.push;
+  dataLayer.push = function () {
+    var result = push.apply(dataLayer, arguments);
+    for (var j = 0; j < arguments.length; j++) read(arguments[j]);
+    return result;
+  };
+  window.__b44Consent = {
+    on: function (category, grant, revoke) {
+      var listener = { category: category, grant: grant, revoke: revoke };
+      listeners.push(listener);
+      if (category in state) notify(listener);
+    },
+  };
+})();
+  </script>
+  <meta content="on" data-source="default" name="base44-visitor-tracking">
+  <script id="b44-visitor-tracking">
+   (function () {
+  try {
+    if (window.top !== window) return;
+    var CONSENT_CATEGORY = "analytics_storage";
+    var attributes = "; Path=/; Secure; SameSite=Lax";
+    var keep = "; Max-Age=2592000" + attributes;
+    // Read now: the app's router may drop ?ref= before the visitor consents.
+    var referrerId = new URLSearchParams(window.location.search).get("ref");
+    var referrerOrigin = document.referrer && new URL(document.referrer).origin;
+    function write() {
+      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {
+        document.cookie = "base44_referrer_id=" + referrerId + keep;
+      }
+      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.
+      var hasOrigin = /(?:^|;\s*)base44_referrer_origin=/.test(document.cookie);
+      if (!hasOrigin && /^https?:\/\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {
+        document.cookie = "base44_referrer_origin=" + referrerOrigin + keep;
+      }
+    }
+    function clear() {
+      document.cookie = "base44_referrer_id=; Max-Age=0" + attributes;
+      document.cookie = "base44_referrer_origin=; Max-Age=0" + attributes;
+    }
+    var meta = document.querySelector('meta[name="base44-visitor-tracking"]');
+    var signal = navigator.globalPrivacyControl;
+    // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.
+    var optOut = meta && meta.getAttribute("data-source") === "default" && signal;
+    if (meta && meta.getAttribute("data-privacy-signals") === "honor") {
+      optOut = signal || navigator.doNotTrack === "1";
+    }
+    if (optOut) {
+      clear();
+    } else if (meta && meta.content === "consent") {
+      window.__b44Consent.on(CONSENT_CATEGORY, write, clear);
+    } else {
+      write();
+    }
+  } catch (e) {}
+})();
+  </script>
+  <link href="https://transcontinental-int.com/login?from_url=https%3A%2F%2Ftranscontinental-int.com%2FProfile" rel="canonical">
+  <script data-seo-source="builder" type="application/ld+json">
+   {"@context": "https://schema.org", "@type": "WebSite", "name": "Transcontinental", "url": "https://transcontinental-int.com"}
+  </script>
+  <script data-seo-source="builder" type="application/ld+json">
+   {"@context": "https://schema.org", "@type": "Organization", "name": "Transcontinental", "url": "https://transcontinental-int.com", "logo": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6999ba31bb554c0d4cf500cc/e38757829_Screenshot2026-02-24at50143PM.png"}
+  </script>
+ <link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/en-D0J90Ff-.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/announcements-admin-DZZ_ZYQp.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/momentLocaleSync-CehyyHPp.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/UserAppMain-DlUN-88x.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/box-DloUciCL.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/DeadEndPage-2cUKh7jG.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/checkbox-CyHkJjgN.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/text-DplrxfTG.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/tooltip-CHnCyZ-Z.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/roleUtils-BbWBisVW.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/shared-984b8adf-rRM86l-Y.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/internals-Bq1tie5Z.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/text-button-1H1U2qlh.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/button-D9wplvPy.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/shared-3dbf96c1-DlH5iMHi.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/tooltip-CUKQHByt.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/overlayBottomTabs-CGGMzjXR.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/ImageClientAPI-YSV71Ezn.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/EmailSmall-DxJnqog1.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/shared-8b075d22-Q7K6bzj1.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/use-page-top-bar--XRnE9-9.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/KeySmall--bi2oVa0.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/SendSmall-CnVp9yvB.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/UserRemoveSmall-DvqoLU9P.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/shared-7f770861-L8DzwbxH.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/avatar-C0Kp31p-.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/icon-button-CtD2OmPR.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/action-menu-item-B7CWcDQi.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/radio-group-item-CNXUQCQ6.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/ExpandSmall-CVPmIaXn.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/Sparkles-tETlbogV.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/radio-item-parts-DvzDY-Zd.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/alert-dialog-BdwqTK61.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/page-header-C3wXznu9.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/editable-text-C9ZfBBqa.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/page-body-Df79soIY.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/list-row-Buypfn6f.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/Handle-D8Lfw748.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/disclosure-chevron-CrLKSQFS.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/list-header-fDYgAejX.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/TableToolbarItemGroup-ziExAeND.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/section-helper-CiLMxx4W.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/input-otp-CGiJ63H4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/Minus-CNJj6B_6.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/useFetch-B1kFVmo0.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/mfaHelpers-DeAUPJ7e.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/card-CXsXiJko.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/input-u_Sax8A4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/label-CE40c5RK.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/dist-BIYuBaqq.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/alert-DGLhjsgI.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/AppAccessRequestAPI-BCfcyebl.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/webviewDetection-C0L-LQko.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/types-Cd0VPYyP.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/shared-e3951047-Bqo5FIlH.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/ssoLoginPolicy-PMqB0Vz1.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/MfaClientContext-CYmRAFHR.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/MfaVerification-B7ezzUwY.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/ChatSmall-BNTp0Jdh.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/MobileSmall-DfgqvmqO.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/TotpSetupDialog-CSpWDD5U.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/DownloadImportSmall-D1EBqXoU.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/dialog-JEtxfP7l.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/alert-Eq55iNKD.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/Text-CFzOFBbd.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/Text-B_Vsy-w4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/code-input-C6po8Sfn.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/input-BI7d3FZ0.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/CopyButton-CkNmME33.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/agentTemplateClipboard-CrTpZn-C.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/MfaSettings-CzObfDrf.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/section-card-Bsj4yG3S.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/switch-BPKmj9s4.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/plan-upsell-BxLrMuRI.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/layout-7EpvypH2.js"><link rel="stylesheet" crossorigin="" href="https://transcontinental-int.com/static/plan-upsell-MPi8pKOi.css"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/country_telephone_data-Bn3NxAWe.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/PhoneNumberInput-CFOzjeqF.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/popover-D1rUkSET.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/parsePhoneNumber_-BFEbYWWl.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/getCountryCallingCode-gwBmznkN.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/country-catalog-XUJUK6I_.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/command-CFLMk01Y.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/dist-C7L0FeBa.js"><link rel="modulepreload" as="script" crossorigin="" href="https://transcontinental-int.com/static/ResendHint-B2AVfaRK.js"></head>
+ <body>
+  <noscript>
+   You need to enable JavaScript to run this app.
+  </noscript>
+  <div id="root"><div><div data-rht-toaster="" style="position: fixed; z-index: 9999; inset: 16px; pointer-events: none;"></div></div><div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section></div><div><div data-rht-toaster="" style="position: fixed; z-index: 9999; inset: 16px; pointer-events: none;"></div></div><div data-ds="base44" data-theme="light" data-brand="base44" class="contents"><main class="flex items-center justify-center relative min-h-screen overflow-hidden bg-[var(--sem-surface-surface-standard)] p-space-4" data-testid="ds-box"><div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[length:1336px_1336px] mix-blend-overlay" style="background-image: url(&quot;/static/app-login-weave-Bi5LRyYC.jpg&quot;);"></div><div class="relative w-full max-w-[424px]" data-testid="ds-box"><div class="rounded-lg overflow-clip bg-[var(--card-bg)] border-[length:var(--bw-regular)] border-[color:var(--card-border)] border-solid p-space-6 shadow-ds-lg sm:p-space-8" data-testid="ds-card" style="--card-bg: var(--sem-surface-surface-default); --card-border: var(--sem-border-separator-light);"><div class="flex flex-col gap-space-6" data-testid="ds-box"><div class="flex flex-col items-center gap-space-5" data-testid="ds-box"><span class="relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden size-20 rounded-lg" data-testid="ds-avatar"><img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/6999ba31bb554c0d4cf500cc/e38757829_Screenshot2026-02-24at50143PM.png?width=192&amp;resize=contain" alt="Transcontinental logo" class="size-full object-cover"></span><div class="flex flex-col items-center gap-space-1-5 w-full text-center" data-testid="ds-box"><h1 class="display-2xl" data-testid="ds-heading">Welcome to Transcontinental</h1><p class="text-small" data-testid="ds-text" style="color: var(--sem-text-icon-secondary);">Sign in to continue</p></div></div><div class="flex flex-col gap-space-4" data-testid="ds-box"><div class="flex flex-col gap-space-4" data-testid="ds-box"><button class="inline-flex items-center justify-center gap-space-1 whitespace-nowrap rounded-[var(--btn-radius)] transition-colors duration-fast disabled:pointer-events-none disabled:bg-[var(--btn-bg-d)] disabled:text-[color:var(--sem-text-icon-disabled)] disabled:shadow-none [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-[var(--btn-bg)] text-[color:var(--btn-text)] hover:bg-[var(--btn-bg-h)] active:bg-[var(--btn-bg-a)] h-[var(--component-size-medium)] px-space-4 text-small-medium [&amp;_svg]:size-[18px] focus-visible:ds-focus-bordered border-[length:var(--bw-regular)] border-[color:var(--btn-bd)] hover:border-[color:var(--btn-bd-h)] focus-visible:border-[color:var(--btn-bd-f)] active:border-[color:var(--btn-bd-a)] disabled:border-[color:var(--btn-bd-d)] w-full" type="button" data-testid="ds-button" style="--btn-text: var(--sem-text-icon-primary); --btn-bg: var(--sem-fill-standard-secondary-default); --btn-bg-h: var(--sem-fill-standard-secondary-hover); --btn-bg-a: var(--sem-fill-standard-secondary-active); --btn-bg-d: var(--sem-fill-standard-secondary-disabled); --ds-focus-color: var(--sem-border-focus-ring); --btn-bd: var(--sem-border-strong-default); --btn-bd-h: var(--sem-border-strong-focus); --btn-bd-f: var(--sem-border-strong-focus); --btn-bd-a: var(--sem-border-strong-focus); --btn-bd-d: transparent; --btn-focus-ring: var(--focus-ring);"><span class="flex w-space-3-5 shrink-0 items-center justify-end"><svg class="h-5 w-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path></svg></span>Continue with Google</button></div><div class="flex flex-row items-center gap-space-3" data-testid="ds-box"><div role="separator" aria-orientation="horizontal" class="w-full h-px bg-[var(--sep-color)] flex-1" data-testid="ds-separator" style="--sep-color: var(--sem-border-separator-default);"></div><p class="text-small" data-testid="ds-text" style="color: var(--sem-text-icon-secondary);">or</p><div role="separator" aria-orientation="horizontal" class="w-full h-px bg-[var(--sep-color)] flex-1" data-testid="ds-separator" style="--sep-color: var(--sem-border-separator-default);"></div></div><div class="flex flex-col gap-space-6" data-testid="ds-box"><form class="flex flex-col gap-space-4" data-testid="ds-box"><div class="flex flex-col gap-space-2" data-testid="ds-input"><div class="flex flex-col gap-[2px]"><div data-testid="ds-form-label" class="flex items-center gap-[8px]"><div class="flex flex-1 min-w-0 items-center gap-[4px]"><label for="email" class="flex items-center gap-[2px] shrink-0"><span class="text-small-medium whitespace-nowrap" data-testid="ds-text" style="color: var(--sem-text-icon-primary);">Email</span></label></div></div></div><div data-testid="ds-input-base" class="group flex items-center overflow-hidden rounded-md border-solid transition-[background-color,border-color,box-shadow] duration-slow ease-[var(--ease-in-out)] h-[var(--component-size-medium)] px-[12px] py-[8px] gap-[6px] bg-[var(--sem-input-fill-default)] border-[length:var(--bw-regular)] border-[color:var(--sem-input-border-default)] hover:bg-[var(--sem-input-fill-hover)] hover:border-[color:var(--sem-input-border-hover)] focus-within:bg-[var(--sem-input-fill-focus)] focus-within:border-[color:var(--sem-input-border-focus)] focus-within:hover:bg-[var(--sem-input-fill-focus)] focus-within:hover:border-[color:var(--sem-input-border-focus)]"><input class="flex-1 min-w-0 bg-transparent outline-none border-none text-[14px] leading-[18px] font-body font-medium text-[var(--sem-text-icon-primary)] placeholder:text-[var(--sem-text-icon-text-placeholder)] placeholder:font-regular" id="email" type="email" placeholder="you@example.com" required="" value=""></div></div><div class="flex flex-col gap-space-2" data-testid="ds-box"><div class="flex flex-row items-center justify-between gap-space-2" data-testid="ds-box"><div data-testid="ds-form-label" class="flex items-center gap-[8px]"><div class="flex flex-1 min-w-0 items-center gap-[4px]"><label for="password" class="flex items-center gap-[2px] shrink-0"><span class="text-small-medium whitespace-nowrap" data-testid="ds-text" style="color: var(--sem-text-icon-primary);">Password</span></label></div></div><button class="inline-flex items-center justify-center gap-space-1 whitespace-nowrap rounded-[var(--radius-sm)] align-baseline bg-transparent border-none p-0 cursor-pointer text-small transition-colors duration-fast !text-[color:var(--tb-color)] hover:!text-[color:var(--tb-color-hover)] focus-visible:outline-none focus-visible:!text-[color:var(--tb-color-active)] focus-visible:shadow-[shadow:var(--tb-focus-ring)] disabled:cursor-default disabled:!text-[color:var(--sem-text-icon-disabled)] [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg]:size-[18px]" type="button" data-testid="ds-text-button" style="--tb-color: var(--sem-text-icon-secondary); --tb-color-hover: var(--sem-text-icon-primary-hover); --tb-color-active: var(--sem-text-icon-primary-active); --tb-focus-ring: var(--focus-ring);"><span class="">Forgot password?</span></button></div><div class="flex flex-col gap-space-2" data-testid="ds-input"><div data-testid="ds-input-base" class="group flex items-center overflow-hidden rounded-md border-solid transition-[background-color,border-color,box-shadow] duration-slow ease-[var(--ease-in-out)] h-[var(--component-size-medium)] px-[12px] py-[8px] gap-[6px] bg-[var(--sem-input-fill-default)] border-[length:var(--bw-regular)] border-[color:var(--sem-input-border-default)] hover:bg-[var(--sem-input-fill-hover)] hover:border-[color:var(--sem-input-border-hover)] focus-within:bg-[var(--sem-input-fill-focus)] focus-within:border-[color:var(--sem-input-border-focus)] focus-within:hover:bg-[var(--sem-input-fill-focus)] focus-within:hover:border-[color:var(--sem-input-border-focus)]"><input class="flex-1 min-w-0 bg-transparent outline-none border-none text-[14px] leading-[18px] font-body font-medium text-[var(--sem-text-icon-primary)] placeholder:text-[var(--sem-text-icon-text-placeholder)] placeholder:font-regular" id="password" type="password" placeholder="••••••••" required="" value=""></div></div></div><button class="inline-flex items-center justify-center gap-space-1 whitespace-nowrap rounded-[var(--btn-radius)] transition-colors duration-fast disabled:pointer-events-none disabled:bg-[var(--btn-bg-d)] disabled:text-[color:var(--sem-text-icon-disabled)] disabled:shadow-none [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-[var(--btn-bg)] text-[color:var(--btn-text)] hover:bg-[var(--btn-bg-h)] active:bg-[var(--btn-bg-a)] h-[var(--component-size-medium)] px-space-4 text-small-medium [&amp;_svg]:size-[18px] focus-visible:outline-none focus-visible:shadow-[shadow:var(--btn-focus-ring)] w-full" type="submit" data-testid="ds-button" style="--btn-text: var(--sem-text-icon-primary-light); --btn-bg: var(--sem-fill-standard-primary-default); --btn-bg-h: var(--sem-fill-standard-primary-hover); --btn-bg-a: var(--sem-fill-standard-primary-active); --btn-bg-d: var(--sem-fill-standard-primary-disabled); --ds-focus-color: var(--sem-border-focus-ring); --btn-focus-ring: var(--focus-ring);">Sign in</button></form><div class="flex flex-row items-center justify-center gap-space-1" data-testid="ds-box"><p class="text-small" data-testid="ds-text" style="color: var(--sem-text-icon-secondary);">New here?</p><button class="inline-flex items-center justify-center gap-space-1 whitespace-nowrap rounded-[var(--radius-sm)] align-baseline bg-transparent border-none p-0 cursor-pointer text-small transition-colors duration-fast !text-[color:var(--tb-color)] hover:!text-[color:var(--tb-color-hover)] focus-visible:outline-none focus-visible:!text-[color:var(--tb-color-active)] focus-visible:shadow-[shadow:var(--tb-focus-ring)] disabled:cursor-default disabled:!text-[color:var(--sem-text-icon-disabled)] [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg]:size-[18px]" type="button" data-testid="ds-text-button" style="--tb-color: var(--sem-text-icon-accent); --tb-color-hover: var(--sem-text-icon-accent-hover); --tb-color-active: var(--sem-text-icon-accent-active); --tb-focus-ring: var(--focus-ring-accent);"><span class="underline underline-offset-2">Create an account</span></button></div></div></div></div></div></div></main></div></div>
+ 
+
+</body></html>

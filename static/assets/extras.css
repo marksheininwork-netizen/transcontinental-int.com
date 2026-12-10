@@ -1,0 +1,32 @@
+/* Styles the original Base44 app injected at runtime (copied as-is), plus
+   one rule for elements the static build hides until they are needed. */
+[hidden] { display: none !important; }
+
+img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+a img, button img { pointer-events: auto; }
+img[data-broken] { display: none !important; }
+
+@keyframes tc-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes tc-fadein { 0% { opacity: 0; transform: scale(0.9) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0px); } }
+.tc-chat-panel { animation: 0.2s ease-out 0s 1 normal forwards running tc-fadein; }
+.tc-fab { transition: transform 0.18s, box-shadow 0.18s; }
+.tc-fab:hover { transform: scale(1.08); }
+
+.high-contrast-mode { background: #000 !important; color: #fff !important; }
+.high-contrast-mode * { background-color: #000 !important; color: #fff !important; border-color: #fff !important; }
+.dark-mode-a11y { filter: invert(1) hue-rotate(180deg); }
+.dark-mode-a11y img, .dark-mode-a11y video { filter: invert(1) hue-rotate(180deg); }
+.highlight-links-mode a { background: #ffff00 !important; color: #000 !important; text-decoration: underline !important; padding: 0 2px; }
+.highlight-focus-mode *:focus { outline: 3px solid #ff6600 !important; outline-offset: 3px !important; }
+.big-cursor-mode, .big-cursor-mode * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M4 0l16 12-7 1-4 9z'/%3E%3C/svg%3E") 0 0, auto !important; }
+.hide-images-mode img { visibility: hidden !important; }
+.stop-animations-mode *, .stop-animations-mode *::before, .stop-animations-mode *::after { animation: none !important; transition: none !important; }
+.underline-links-mode a { text-decoration: underline !important; }
+.a11y-panel::-webkit-scrollbar { width: 4px; }
+.a11y-panel::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+/* fade used by the Home hero and tabs (the original used framer-motion) */
+@keyframes tc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tc-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+[data-hero-slide] { animation: tc-fade 1s ease; }
+[data-tab-panel] { animation: tc-rise .4s ease; }
