@@ -19,6 +19,7 @@ if "--out" in sys.argv:
     OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
 
 SITE = "TransContinental"
+TITLE_NAME = "Transcontinental"  # the original sites' browser-tab name
 LEGAL = "TransContinental Group International Limited"
 EMAIL = "tcl@transcontinental-int.com"
 PHONES = [("+85251401536", "+852 5140 1536", "Hong Kong"), ("+19179305172", "+1 917-930-5172", "USA")]
@@ -226,7 +227,7 @@ def footer():
 
 
 def page(route, title, desc, body, active=None, keywords="", featured=False, og_image="hero-a"):
-    full = f"{title} | {SITE}" if title != SITE else f"{SITE} — Bridge continents. Deliver opportunities."
+    full = f"{title} | {TITLE_NAME}" if title != SITE else TITLE_NAME
     canonical = DOMAIN + ("/" if route in ("", "/") else "/" + route)
     doc = f'''<!DOCTYPE html>
 <html lang="en" data-base="{e(BASE)}">
@@ -651,7 +652,7 @@ def build_blog():
     # Old addresses /BlogPostPage?id=sN go to the new article address.
     m = {p["id"]: "/Blog/" + p["slug"] for p in posts}
     links = "".join(f'<li><a href="{u(v)}">{e(next(p["title"] for p in posts if p["id"] == k))}</a></li>' for k, v in m.items())
-    redirect = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Blog | {SITE}</title>
+    redirect = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Blog | {TITLE_NAME}</title>
 <script>var m={json.dumps(m)};var id=new URLSearchParams(location.search).get("id");location.replace("{BASE}"+(m[id]||"/Blog"));</script></head>
 <body><p>Moving to the blog…</p><ul>{links}</ul></body></html>'''
     os.makedirs(os.path.join(OUT, "BlogPostPage"), exist_ok=True)
