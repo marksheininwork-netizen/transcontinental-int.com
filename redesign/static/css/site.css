@@ -433,6 +433,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 @media (max-width: 860px) {
   .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split, .section-head, .quote-block, .doc-group, .viewer, .post-feature, .region { grid-template-columns: 1fr; }
+  .split[style] { grid-template-columns: minmax(0, 1fr) !important; } .split > * { min-width: 0; } .prose table { display: block; overflow-x: auto; max-width: 100%; } /* inline column widths must not survive on phones */
   .split.flip > :first-child { order: 0; }
   .quote-block .portrait { max-width: 16rem; }
   .cta { grid-template-columns: 1fr; }
