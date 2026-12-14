@@ -93,9 +93,10 @@ def icon(name, cls=""):
     return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0c1a29"/>'
-        '<path d="M9 13h20v5h-7.5v18h-5V18H9z" fill="#e5612b"/>'
-        '<path d="M39 18.5a9.5 9.5 0 1 0 0 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>')
+# The company's own logo, unchanged (white T, sky-blue C), on a dark tile so it reads on light backgrounds.
+LOGO = ('<svg viewBox="-6 -6 60 60" aria-hidden="true"><rect x="-6" y="-6" width="60" height="60" rx="13" fill="#111827"/>'
+        '<rect fill="white" height="6" rx="1" width="22" x="2" y="4"/><rect fill="white" height="26" rx="1" width="6" x="9" y="4"/>'
+        '<path d="M34 8 C28 8 23 13 23 20 C23 27 28 32 34 32 C38 32 41 30 43 27 L43 33 C40.5 36 37 38 34 38 C24 38 16 30 16 20 C16 10 24 2 34 2 C37 2 40.5 4 43 7 L43 13 C41 10 38 8 34 8 Z" fill="#38bdf8"/></svg>')
 
 # ------------------------------------------------------------------ site map
 FREIGHT = [
@@ -239,7 +240,7 @@ def page(route, title, desc, body, active=None, keywords="", featured=False, og_
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{DOMAIN}/img/{og_image}.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1a29">
-<link rel="icon" href="{u("/favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{u("/img/favicon.png")}" type="image/png">
 <link rel="preload" href="{u("/fonts/archivo.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u("/css/site.css")}">
@@ -811,8 +812,6 @@ def main():
     os.makedirs(OUT)
     for sub in ("css", "js", "fonts", "img", "documents"):
         shutil.copytree(os.path.join(HERE, "static", sub), os.path.join(OUT, sub))
-    with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
-        fh.write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))
     build_services()  # first: fills the short service descriptions used on cards
     build_home()
     for r, t, p, _ in ALL_SVC:
