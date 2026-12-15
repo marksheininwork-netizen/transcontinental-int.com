@@ -172,7 +172,7 @@ def header(active):
   <div class="tb-group"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{u("/TrackOrder")}">Track order</a></div>
 </div></div>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="{u("/")}" aria-label="{e(LEGAL)} home">{LOGO}<span><b>TransContinental</b><small>Group International</small></span></a>
+  <a class="brand" href="{u("/")}" aria-label="{e(LEGAL)} home">{LOGO}<span><b>TransContinental</b><small>Group International Limited</small></span></a>
   <nav aria-label="Main"><ul class="nav">
     <li><a class="nav-link" href="{u("/")}"{cur("Home")}>Home</a></li>
     <li><button class="nav-link" aria-expanded="false" aria-controls="m-svc">Services {icon("chev")}</button>
