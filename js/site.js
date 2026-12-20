@@ -91,8 +91,16 @@
   if (contact) contact.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!contact.reportValidity()) return;
-    mailto(val(contact, "subject") || "Website enquiry", [["Name", val(contact, "name")], ["Email", val(contact, "email")], ["Subject", val(contact, "subject")], ["Message", val(contact, "message")]]);
-    contact.closest(".form-card").classList.add("sent");
+    var status = $("[data-contact-state]", contact);
+    var fallback = $("[data-contact-fallback]", contact);
+    if (!EMAIL) {
+      status.textContent = "Your message was not sent.";
+      fallback.hidden = false;
+      return;
+    }
+    status.textContent = "Send the draft in your email app to finish. Nothing was sent by this website.";
+    fallback.hidden = true;
+    mailto(val(contact, "subject") || "Website enquiry", [["Name", val(contact, "name")], ["Email", val(contact, "email")], ["Message", val(contact, "message")]]);
   });
 
   var quote = $("#quote-form");
