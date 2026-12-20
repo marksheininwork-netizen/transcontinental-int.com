@@ -460,3 +460,10 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
   .topbar, .site-header, .site-footer, .a11y-btn, .a11y-panel, .route { display: none !important; }
   .page-hero, .hero { background: none; color: #000; }
 }
+
+/* Documents: in-page category navigation. */
+.doc-jump{margin:0 0 2.25rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.75rem}
+.doc-jump p{font-weight:700;margin:0 0 .4rem}
+.doc-jump ul{display:flex;flex-wrap:wrap;gap:.4rem .85rem;list-style:none;padding:0;margin:0}
+.doc-jump a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:.23em}
+.doc-group[id]{scroll-margin-top:7rem}
