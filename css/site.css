@@ -467,3 +467,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .doc-jump ul{display:flex;flex-wrap:wrap;gap:.4rem .85rem;list-style:none;padding:0;margin:0}
 .doc-jump a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:.23em}
 .doc-group[id]{scroll-margin-top:7rem}
+
+/* Original TCL trademark artwork */
+.brand .brand-mark{width:2.4rem;height:2.4rem;flex:none;display:block}
+.drawer-top .brand small{display:block;text-transform:none;letter-spacing:.025em}
