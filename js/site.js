@@ -245,3 +245,25 @@
     button.hidden=true;
   },{once:true});
 })();
+
+/* Leadership draft links are shared by the desktop and mobile Company menus. */
+(function () {
+  "use strict";
+  var base = document.documentElement.getAttribute("data-base") || "/transcontinental-int.com";
+  var path=location.pathname.replace(/\/index\.html$/,"").replace(/\/+$/,"");
+  var entries=[{"slug":"GeneralDirectorMessage","menu":"Message from General Director (draft)"},{"slug":"OwnerMessage","menu":"Message from Owner (draft)"}];
+  var anchors = document.querySelectorAll('#m-co a[href="'+base+'/CEOMessage"], .drawer details a[href="'+base+'/CEOMessage"]');
+  Array.prototype.forEach.call(anchors,function(anchor){
+    var previous=anchor;
+    entries.forEach(function(entry){
+      var url=base+"/"+entry.slug;
+      if(anchor.parentElement.querySelector('a[href="'+url+'"]'))return;
+      var a=document.createElement("a");
+      a.href=url;
+      a.textContent=entry.menu;
+      if(path===url)a.setAttribute("aria-current","page");
+      previous.insertAdjacentElement("afterend",a);
+      previous=a;
+    });
+  });
+})();
