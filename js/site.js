@@ -1,3 +1,70 @@
+/* Hosted-copy first visit terms. Policy receipt is browser-only; contact consent stays explicit. */
+(function () {
+  "use strict";
+  var base = document.documentElement.getAttribute("data-base") || "/transcontinental-int.com";
+  var key = "ww:transcontinental-int.com:site-terms";
+  var version = "2026-12-22-v1";
+  var route = location.pathname.slice(base.length).replace(/\/index\.html$/i,"/").replace(/\/+$/,"").toLowerCase();
+  var policyRoute = ["/termsconditions", "/privacypolicy", "/cookiespolicy", "/accessibility"].indexOf(route) !== -1;
+  function accepted() {
+    try { if (localStorage.getItem(key) === version) return true; } catch (_) {}
+    try { return sessionStorage.getItem(key) === version; } catch (_) { return false; }
+  }
+  function remember() {
+    try { localStorage.setItem(key, version); return; } catch (_) {}
+    try { sessionStorage.setItem(key, version); } catch (_) {}
+  }
+  var reset = document.querySelector("[data-copy-terms-reset]");
+  if (reset) reset.addEventListener("click",function () {
+    try { localStorage.removeItem(key); } catch (_) {}
+    try { sessionStorage.removeItem(key); } catch (_) {}
+    reset.textContent="Acceptance cleared";
+    reset.disabled=true;
+  });
+  if (policyRoute || accepted()) return;
+  var d = document.createElement("dialog");
+  d.className = "copy-terms";
+  d.setAttribute("aria-labelledby","copy-terms-title");
+  d.setAttribute("aria-describedby","copy-terms-intro");
+  d.innerHTML =
+    '<div class="copy-terms-body">'+
+    '<span class="label">TransContinental</span>'+
+    '<h2 id="copy-terms-title" tabindex="-1">Before you continue</h2>'+
+    '<p id="copy-terms-intro">Please review the terms for this TransContinental website copy. This separate hosted copy is operated by Wholewren. It is not the original company website and does not create a shipment or service contract.</p>'+
+    '<p>Read the <a href="'+base+'/TermsConditions/#hosted-copy-terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="'+base+'/PrivacyPolicy/#hosted-copy-privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</a> (opens new tabs). Contact-form submissions from this copy go to Wholewren. Accepting the site terms does not opt you in to marketing or optional data use.</p>'+
+    '<div class="copy-terms-actions"><button type="button" class="btn" data-accept-copy-terms>Accept terms &amp; continue</button><a class="btn line" href="https://transcontinental-int.com/">Decline &amp; leave</a></div>'+
+    '<p class="copy-terms-small">Your choice is remembered on this browser for this site only.</p></div>';
+  document.body.appendChild(d);
+  var prevOverflow = document.body.style.overflow;
+  document.body.style.overflow="hidden";
+  d.addEventListener("cancel",function(e){e.preventDefault();});
+  function preventSearch(e) {
+    if ((e.key==="k"&&(e.metaKey||e.ctrlKey)) || e.key==="/") {e.preventDefault();e.stopImmediatePropagation();}
+  }
+  document.addEventListener("keydown",preventSearch,true);
+  var siblings = [];
+  if (typeof d.showModal === "function") {d.showModal();}
+  else {
+    d.setAttribute("open","");
+    d.classList.add("copy-terms-fallback");
+    d.setAttribute("aria-modal","true");
+    Array.prototype.forEach.call(document.body.children,function(el){
+      if(el!==d && !el.inert && !/SCRIPT|STYLE/.test(el.tagName)){el.inert=true;siblings.push(el);}
+    });
+  }
+  d.querySelector("#copy-terms-title").focus();
+  d.querySelector("[data-accept-copy-terms]").addEventListener("click",function(){
+    remember();
+    document.removeEventListener("keydown",preventSearch,true);
+    if(typeof d.close==="function") d.close();
+    d.remove();
+    siblings.forEach(function(el){el.inert=false;});
+    document.body.style.overflow=prevOverflow;
+    var main=document.querySelector("main");
+    if(main){main.setAttribute("tabindex","-1");main.focus({preventScroll:true});}
+  });
+})();
+
 /* TransContinental — site behaviour. Plain JavaScript, no outside calls. */
 (function () {
   "use strict";
@@ -159,4 +226,22 @@
 
   // ---------------------------------------------------------------- footer year
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+
+// The embedded map is optional; do not contact Google until it is requested.
+(function () {
+  "use strict";
+  var button=document.querySelector("[data-load-optional-map]");
+  if(!button)return;
+  button.addEventListener("click",function(){
+    var frame=button.parentElement.querySelector("iframe[data-src]");
+    if(!frame)return;
+    frame.src=frame.getAttribute("data-src");
+    frame.removeAttribute("data-src");
+    frame.hidden=false;
+    button.parentElement.querySelector("[data-map-notice]").hidden=true;
+    frame.setAttribute("tabindex","0");
+    frame.focus();
+    button.hidden=true;
+  },{once:true});
 })();
