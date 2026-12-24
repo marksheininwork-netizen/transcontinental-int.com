@@ -108,7 +108,7 @@
   var dlg = $("#search"), input = dlg && $("input", dlg), list = dlg && $(".search-results", dlg), index = null;
   function loadIndex(cb) {
     if (index) return cb();
-    fetch(BASE + "/search-index.json?v=20261224-trading").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
+    fetch(BASE + "/search-index.json?v=20261224-cfo-trading").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
   }
   function render(q) {
     q = (q || "").trim().toLowerCase();
@@ -183,7 +183,7 @@
       if (!quote.reportValidity()) return;
       mailto("Quote request: " + (val(quote, "service") || "wood or metals"), [
         ["First name", val(quote, "first")], ["Last name", val(quote, "last")], ["Company", val(quote, "company")], ["Phone", val(quote, "phone")], ["Email", val(quote, "email")],
-        ["Trading category", val(quote, "service")], ["Preferred sourcing region", val(quote, "origin")], ["Market / country", val(quote, "destination")], ["Product", val(quote, "product")],
+        ["Product type", val(quote, "service")], ["Preferred sourcing region", val(quote, "origin")], ["Market / country", val(quote, "destination")], ["Product", val(quote, "product")],
         ["Quantity", val(quote, "quantity")], ["Grade / dimensions", val(quote, "specifications")], ["Notes", val(quote, "notes")]]);
       quote.closest(".form-card").classList.add("sent");
       if (title) title.textContent = "Quote request ready";
@@ -232,26 +232,4 @@
     frame.focus();
     button.hidden=true;
   },{once:true});
-})();
-
-/* Leadership message links are shared by the desktop and mobile Company menus. */
-(function () {
-  "use strict";
-  var base = document.documentElement.getAttribute("data-base") || "/transcontinental-int.com";
-  var path=location.pathname.replace(/\/index\.html$/,"").replace(/\/+$/,"");
-  var entries=[{"slug":"GeneralDirectorMessage","menu":"Message from General Director"},{"slug":"OwnerMessage","menu":"Message from Owner"}];
-  var anchors = document.querySelectorAll('#m-co a[href="'+base+'/CEOMessage"], .drawer details a[href="'+base+'/CEOMessage"]');
-  Array.prototype.forEach.call(anchors,function(anchor){
-    var previous=anchor;
-    entries.forEach(function(entry){
-      var url=base+"/"+entry.slug;
-      if(anchor.parentElement.querySelector('a[href="'+url+'"]'))return;
-      var a=document.createElement("a");
-      a.href=url;
-      a.textContent=entry.menu;
-      if(path===url)a.setAttribute("aria-current","page");
-      previous.insertAdjacentElement("afterend",a);
-      previous=a;
-    });
-  });
 })();
