@@ -3,7 +3,7 @@
   "use strict";
   var base = document.documentElement.getAttribute("data-base") || "/transcontinental-int.com";
   var key = "ww:transcontinental-int.com:site-terms";
-  var version = "2026-12-22-v1";
+  var version = "2026-12-24-v2";
   var route = location.pathname.slice(base.length).replace(/\/index\.html$/i,"/").replace(/\/+$/,"").toLowerCase();
   var policyRoute = ["/termsconditions", "/privacypolicy", "/cookiespolicy", "/accessibility"].indexOf(route) !== -1;
   function accepted() {
@@ -30,7 +30,7 @@
     '<div class="copy-terms-body">'+
     '<span class="label">TransContinental</span>'+
     '<h2 id="copy-terms-title" tabindex="-1">Before you continue</h2>'+
-    '<p id="copy-terms-intro">Please review the terms for this TransContinental website copy. This separate hosted copy is operated by Wholewren. It is not the original company website and does not create a shipment or service contract.</p>'+
+    '<p id="copy-terms-intro">Please review the terms for this TransContinental website copy. This separate hosted copy is operated by Wholewren. It is not the original company website and does not create a commodity purchase or sale contract.</p>'+
     '<p>Read the <a href="'+base+'/TermsConditions/#hosted-copy-terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="'+base+'/PrivacyPolicy/#hosted-copy-privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</a> (opens new tabs). Contact-form submissions from this copy go to Wholewren. Accepting the site terms does not opt you in to marketing or optional data use.</p>'+
     '<div class="copy-terms-actions"><button type="button" class="btn" data-accept-copy-terms>Accept terms &amp; continue</button><a class="btn line" href="https://transcontinental-int.com/">Decline &amp; leave</a></div>'+
     '<p class="copy-terms-small">Your choice is remembered on this browser for this site only.</p></div>';
@@ -108,7 +108,7 @@
   var dlg = $("#search"), input = dlg && $("input", dlg), list = dlg && $(".search-results", dlg), index = null;
   function loadIndex(cb) {
     if (index) return cb();
-    fetch(BASE + "/search-index.json").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
+    fetch(BASE + "/search-index.json?v=20261224-trading").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
   }
   function render(q) {
     q = (q || "").trim().toLowerCase();
@@ -181,27 +181,15 @@
     quote.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!quote.reportValidity()) return;
-      mailto("Quote request: " + (val(quote, "service") || "freight"), [
+      mailto("Quote request: " + (val(quote, "service") || "wood or metals"), [
         ["First name", val(quote, "first")], ["Last name", val(quote, "last")], ["Company", val(quote, "company")], ["Phone", val(quote, "phone")], ["Email", val(quote, "email")],
-        ["Service", val(quote, "service")], ["Origin", val(quote, "origin")], ["Destination", val(quote, "destination")], ["Cargo", val(quote, "cargo")],
-        ["Weight (kg)", val(quote, "weight")], ["Dimensions (cm)", val(quote, "dims")], ["Notes", val(quote, "notes")]]);
+        ["Trading category", val(quote, "service")], ["Preferred sourcing region", val(quote, "origin")], ["Market / country", val(quote, "destination")], ["Product", val(quote, "product")],
+        ["Quantity", val(quote, "quantity")], ["Grade / dimensions", val(quote, "specifications")], ["Notes", val(quote, "notes")]]);
       quote.closest(".form-card").classList.add("sent");
       if (title) title.textContent = "Quote request ready";
     });
     $$("[data-again]").forEach(function (b) { b.addEventListener("click", function () { quote.reset(); quote.closest(".form-card").classList.remove("sent"); show(1); }); });
   }
-
-  var track = $("#track-form");
-  if (track) track.addEventListener("submit", function (e) { e.preventDefault(); if (!track.reportValidity()) return; $("#track-result").hidden = false; });
-
-  // ---------------------------------------------------------------- testimonial filter
-  var filt = $(".filters");
-  if (filt) filt.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    $$("button", filt).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    var f = b.getAttribute("data-filter");
-    $$(".tcard").forEach(function (c) { c.hidden = f !== "all" && c.getAttribute("data-service") !== f; });
-  });
 
   // ---------------------------------------------------------------- accessibility panel
   var KEY = "tc_a11y", root = document.documentElement, st = {};
