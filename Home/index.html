@@ -13,7 +13,7 @@
 <link rel="icon" href="/transcontinental-int.com/img/favicon.png" type="image/png">
 <link rel="preload" href="/transcontinental-int.com/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/transcontinental-int.com/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/transcontinental-int.com/css/site.css?v=20261222-terms-leadership">
+<link rel="stylesheet" href="/transcontinental-int.com/css/site.css?v=20261226-carousel">
 <script>try{var s=JSON.parse(localStorage.getItem("tc_a11y"))||{};var r=document.documentElement;r.style.setProperty("--scale",{s:.9,m:1,l:1.15,xl:1.3}[s.size||"m"]);["contrast","links","spacing","motion"].forEach(function(k){if(s[k])r.classList.add("a11y-"+k)})}catch(e){}</script>
 </head>
 <body>
@@ -45,11 +45,20 @@
   <a class="btn" href="/transcontinental-int.com/GetQuote">Get A Quote</a>
 </div></div>
 <main id="main">
-<section class="hero"><img src="/transcontinental-int.com/img/metals.jpg" srcset="/transcontinental-int.com/img/metals-sm.jpg 900w, /transcontinental-int.com/img/metals.jpg 1800w" sizes="100vw" alt="Steel coils" fetchpriority="high" decoding="async"><div class="wrap">
+<section class="hero hero-carousel" aria-label="Wood and metals trading" data-hero-carousel><div class="hero-photos" aria-hidden="true"><img class="hero-photo is-active" src="/transcontinental-int.com/img/metals.jpg" srcset="/transcontinental-int.com/img/metals-sm.jpg 900w, /transcontinental-int.com/img/metals.jpg 1800w" sizes="100vw" alt="" fetchpriority="high" decoding="async" data-hero-photo="0"><img class="hero-photo" src="/transcontinental-int.com/img/wood.jpg" srcset="/transcontinental-int.com/img/wood-sm.jpg 900w, /transcontinental-int.com/img/wood.jpg 1800w" sizes="100vw" alt="" fetchpriority="low" decoding="async" data-hero-photo="1"><img class="hero-photo" src="/transcontinental-int.com/img/copper.jpg" srcset="/transcontinental-int.com/img/copper-sm.jpg 900w, /transcontinental-int.com/img/copper.jpg 1800w" sizes="100vw" alt="" fetchpriority="low" decoding="async" data-hero-photo="2"></div><div class="wrap">
   <span class="label">International commodity trading</span>
   <h1>Connecting markets. <em>Trading materials.</em></h1>
   <p class="lead">International trading in wood, timber products, ferrous and non-ferrous metals.</p>
   <div class="btn-row"><a class="btn" href="/transcontinental-int.com/GetQuote">Get A Quote <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn ghost" href="/transcontinental-int.com/Services">Explore Trading</a></div>
+<div class="hero-controls" hidden aria-label="Image carousel controls">
+    <button class="hero-control hero-play" type="button" aria-label="Pause slideshow" data-hero-toggle>Pause</button>
+    <div class="hero-tabs" role="group" aria-label="Choose a material">
+      <button type="button" class="hero-tab" data-hero-to="0" aria-pressed="true">01 <span>Steel</span></button>
+      <button type="button" class="hero-tab" data-hero-to="1" aria-pressed="false">02 <span>Timber</span></button>
+      <button type="button" class="hero-tab" data-hero-to="2" aria-pressed="false">03 <span>Copper</span></button>
+    </div>
+    <div class="hero-arrows"><button type="button" class="hero-control" data-hero-prev aria-label="Previous image">‹</button><button type="button" class="hero-control" data-hero-next aria-label="Next image">›</button></div>
+  </div>
   </div></section>
 <section class="section alt"><div class="wrap">
   <div class="section-head"><div><span class="label">Commodity Trading</span><h2>Wood &amp; Metals Trading</h2></div>
@@ -98,6 +107,6 @@
   <div class="opt"><span>Readable spacing</span><button class="toggle" data-opt="spacing">On/Off</button></div>
   <div class="opt"><span>Stop animations</span><button class="toggle" data-opt="motion">On/Off</button></div>
   <button class="reset" type="button">Reset all settings</button></div>
-<script src="/transcontinental-int.com/js/site.js?v=20261224-cfo-trading" defer></script>
+<script src="/transcontinental-int.com/js/site.js?v=20261226-carousel" defer></script>
 </body>
 </html>

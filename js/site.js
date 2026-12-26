@@ -30,8 +30,8 @@
     '<div class="copy-terms-body">'+
     '<span class="label">TransContinental</span>'+
     '<h2 id="copy-terms-title" tabindex="-1">Before you continue</h2>'+
-    '<p id="copy-terms-intro">Please review the terms for this TransContinental website copy. This separate hosted copy is operated by Wholewren. It is not the original company website and does not create a commodity purchase or sale contract.</p>'+
-    '<p>Read the <a href="'+base+'/TermsConditions/#hosted-copy-terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="'+base+'/PrivacyPolicy/#hosted-copy-privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</a> (opens new tabs). Contact-form submissions from this copy go to Wholewren. Accepting the site terms does not opt you in to marketing or optional data use.</p>'+
+    '<p id="copy-terms-intro">Please review the website terms and privacy notice. Acceptance governs the use of this website and does not create a commodity purchase or sale contract.</p>'+
+    '<p>Read the <a href="'+base+'/TermsConditions/#hosted-copy-terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="'+base+'/PrivacyPolicy/#hosted-copy-privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</a> (opens new tabs). Contact-form submissions are received and handled by Wholewren, the website operator. Accepting the site terms does not opt you in to marketing or optional data use.</p>'+
     '<div class="copy-terms-actions"><button type="button" class="btn" data-accept-copy-terms>Accept terms &amp; continue</button><a class="btn line" href="https://transcontinental-int.com/">Decline &amp; leave</a></div>'+
     '<p class="copy-terms-small">Your choice is remembered on this browser for this site only.</p></div>';
   document.body.appendChild(d);
@@ -232,4 +232,44 @@
     frame.focus();
     button.hidden=true;
   },{once:true});
+})();
+
+// Homepage photography carousel; preserve text and navigation across slides.
+(function () {
+  "use strict";
+  var root=document.querySelector("[data-hero-carousel]");
+  if(!root)return;
+  var slides=Array.from(root.querySelectorAll("[data-hero-photo]"));
+  var tabs=Array.from(root.querySelectorAll("[data-hero-to]"));
+  var controls=root.querySelector(".hero-controls");
+  var toggle=root.querySelector("[data-hero-toggle]");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var index=0, timer=null, hovering=false, userPaused=false;
+  function motionOff(){return reduce.matches||document.documentElement.classList.contains("a11y-motion");}
+  function show(n){
+    index=(n+slides.length)%slides.length;
+    slides.forEach(function(slide,i){slide.classList.toggle("is-active",i===index);});
+    tabs.forEach(function(tab,i){tab.setAttribute("aria-pressed",String(i===index));});
+  }
+  function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
+  function refresh(){
+    stop();
+    var paused=userPaused||motionOff();
+    toggle.textContent=paused?"Play":"Pause";
+    toggle.setAttribute("aria-label",paused?"Play slideshow":"Pause slideshow");
+    toggle.disabled=motionOff();
+    if(!paused&&!hovering&&!document.hidden)timer=setInterval(function(){show(index+1);},5500);
+  }
+  function select(n){userPaused=true;show(n);refresh();}
+  tabs.forEach(function(tab,i){tab.addEventListener("click",function(){select(i);});});
+  root.querySelector("[data-hero-prev]").addEventListener("click",function(){select(index-1);});
+  root.querySelector("[data-hero-next]").addEventListener("click",function(){select(index+1);});
+  toggle.addEventListener("click",function(){userPaused=!userPaused;refresh();});
+  root.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;refresh();}});
+  root.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;refresh();}});
+  root.addEventListener("focusin",function(e){if(controls.contains(e.target)&&e.target!==toggle){userPaused=true;refresh();}});
+  document.addEventListener("visibilitychange",refresh);
+  if(reduce.addEventListener)reduce.addEventListener("change",refresh);
+  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+  show(0);controls.hidden=false;refresh();
 })();

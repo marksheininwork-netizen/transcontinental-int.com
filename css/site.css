@@ -511,3 +511,33 @@ dialog.copy-terms.copy-terms-fallback {position:fixed;top:50%;left:50%;transform
 }
 .site-footer .brand img.logo.wide { padding: .25rem .4rem; }
 .site-footer .brand img.brand-mark { max-height: 2rem; max-width: 2rem; }
+
+/* Homepage commodity photography carousel */
+.hero-carousel .hero-photos{position:absolute;inset:0;overflow:hidden}
+.hero-carousel .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .85s ease}
+.hero-carousel .hero-photo.is-active{opacity:1}
+.hero-carousel::after{pointer-events:none;background:linear-gradient(90deg,rgba(8,18,30,.88),rgba(8,18,30,.52) 50%,rgba(8,18,30,.12)),linear-gradient(0deg,rgba(8,18,30,.92),transparent 55%)}
+.hero-carousel .hero-controls{display:flex;align-items:center;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.32);max-width:42rem}
+.hero-carousel .hero-controls[hidden]{display:none}
+.hero-tabs{display:flex;align-items:center;gap:.45rem;flex:1}
+.hero-control,.hero-tab{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:rgba(12,26,41,.65);border:1px solid rgba(255,255,255,.4);border-radius:.5rem;color:white;padding:.5rem .85rem;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.hero-tab{gap:.4rem;font-size:.8rem;white-space:nowrap;line-height:1.2}
+.hero-tab[aria-pressed=true]{background:#ffb08e;color:#132337;border-color:#ffb08e;font-weight:700}
+.hero-control:hover,.hero-tab:hover{border-color:#ffb08e}
+.hero-control:focus-visible,.hero-tab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-arrows{display:flex;gap:.4rem}
+.hero-arrows .hero-control{min-width:44px;font-size:1.6rem;line-height:1}
+.hero-play{font-size:.8rem}
+@media(max-width:600px){
+  .hero-carousel{min-height: min(41rem, 95svh)}
+  .hero-carousel .wrap{padding-top:5rem;padding-bottom:2rem}
+  .hero-carousel .hero-controls{flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  .hero-tabs{flex:1 1 100%;order:-1}
+  .hero-tab{flex:1;padding:.55rem .4rem}
+  .hero-arrows{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.hero-carousel .hero-photo{transition:none}}
+@media print{.hero-carousel .hero-controls,.hero-carousel .hero-photos{display:none!important}}
+
+/* Footer decorative wordmark: keep the complete text visible at every width. */
+.foot-big{font-size:clamp(.95rem,5.25vw,4.75rem);font-stretch:100%;line-height:1.15;letter-spacing:-.03em;white-space:normal;overflow:visible;overflow-wrap:anywhere;max-width:100%;text-align:center;margin:2.5rem auto 3rem}
