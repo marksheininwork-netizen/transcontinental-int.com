@@ -541,3 +541,19 @@ dialog.copy-terms.copy-terms-fallback {position:fixed;top:50%;left:50%;transform
 
 /* Footer decorative wordmark: keep the complete text visible at every width. */
 .foot-big{font-size:clamp(.95rem,5.25vw,4.75rem);font-stretch:100%;line-height:1.15;letter-spacing:-.03em;white-space:normal;overflow:visible;overflow-wrap:anywhere;max-width:100%;text-align:center;margin:2.5rem auto 3rem}
+
+/* Narrow phones: keep the brand and menu button inside the viewport. */
+@media(max-width:360px){
+ .site-header .wrap{gap:.5rem}
+ .site-header .brand,.drawer-top .brand{flex:0 1 auto;min-width:0;gap:.45rem}
+ .site-header .brand>span,.drawer-top .brand>span{min-width:0}
+ .site-header .brand b,.drawer-top .brand b{font-size:.95rem;font-stretch:100%}
+ .site-header .brand-mark,.drawer-top .brand-mark{width:2rem;height:2rem}
+ .header-actions,.drawer-close{flex:none}
+}
+@media(max-width:860px){
+ .viewer{grid-template-columns:minmax(0,1fr)}
+ .viewer>*{min-width:0}
+ .viewer iframe{width:100%;max-width:100%}
+ .viewer aside{overflow-wrap:anywhere}
+}
