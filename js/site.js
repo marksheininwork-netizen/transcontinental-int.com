@@ -179,7 +179,7 @@
         show(to);
       });
     });
-    quote.addEventListener("submit", function (e) {
+    if(!quote.hasAttribute("data-live-quote")) quote.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!quote.reportValidity()) return;
       mailto("Quote request: " + (val(quote, "service") || "wood or metals"), [
