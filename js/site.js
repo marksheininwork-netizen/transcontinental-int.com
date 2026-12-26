@@ -108,7 +108,7 @@
   var dlg = $("#search"), input = dlg && $("input", dlg), list = dlg && $(".search-results", dlg), index = null;
   function loadIndex(cb) {
     if (index) return cb();
-    fetch(BASE + "/search-index.json?v=20261224-cfo-trading").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
+    fetch(BASE + "/search-index.json?v=20261226-carousel").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
   }
   function render(q) {
     q = (q || "").trim().toLowerCase();
@@ -124,10 +124,11 @@
     }).join("") : '<li class="search-empty">No pages match “' + esc(q) + '”.</li>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function openSearch() { if (!dlg) return; dlg.showModal(); input.value = ""; loadIndex(function () { render(""); }); input.focus(); }
+  function openSearch() { if (!dlg) return; dlg.showModal(); input.value = ""; loadIndex(function () { render(input.value); }); input.focus(); }
   $$("[data-search]").forEach(function (b) { b.addEventListener("click", function () { closeDrawer(); openSearch(); }); });
   if (dlg) {
     input.addEventListener("input", function () { render(input.value); });
+    dlg.addEventListener("keydown", function(e){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();dlg.close();}});
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     input.addEventListener("keydown", function (e) { if (e.key === "ArrowDown") { var a = $("a", list); if (a) { e.preventDefault(); a.focus(); } } });
     list.addEventListener("keydown", function (e) {
@@ -155,7 +156,7 @@
   function val(f, n) { var el = f.elements[n]; return el ? el.value.trim() : ""; }
 
   var contact = $("#contact-form");
-  if (contact) contact.addEventListener("submit", function (e) {
+  if (contact && !contact.hasAttribute("data-wholewren-contact")) contact.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!contact.reportValidity()) return;
     mailto(val(contact, "subject") || "Website enquiry", [["Name", val(contact, "name")], ["Email", val(contact, "email")], ["Subject", val(contact, "subject")], ["Message", val(contact, "message")]]);
