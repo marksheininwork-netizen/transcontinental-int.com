@@ -235,42 +235,27 @@
   },{once:true});
 })();
 
-// Homepage photography carousel; preserve text and navigation across slides.
+// Homepage photography carousel; automatic decorative rotation.
 (function () {
   "use strict";
   var root=document.querySelector("[data-hero-carousel]");
   if(!root)return;
   var slides=Array.from(root.querySelectorAll("[data-hero-photo]"));
-  var tabs=Array.from(root.querySelectorAll("[data-hero-to]"));
-  var controls=root.querySelector(".hero-controls");
-  var toggle=root.querySelector("[data-hero-toggle]");
+  if(slides.length<2)return;
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
-  var index=0, timer=null, hovering=false, userPaused=false;
+  var index=0, timer=null;
   function motionOff(){return reduce.matches||document.documentElement.classList.contains("a11y-motion");}
   function show(n){
     index=(n+slides.length)%slides.length;
     slides.forEach(function(slide,i){slide.classList.toggle("is-active",i===index);});
-    tabs.forEach(function(tab,i){tab.setAttribute("aria-pressed",String(i===index));});
   }
-  function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
   function refresh(){
-    stop();
-    var paused=userPaused||motionOff();
-    toggle.textContent=paused?"Play":"Pause";
-    toggle.setAttribute("aria-label",paused?"Play slideshow":"Pause slideshow");
-    toggle.disabled=motionOff();
-    if(!paused&&!hovering&&!document.hidden)timer=setInterval(function(){show(index+1);},5500);
+    if(timer!==null){clearInterval(timer);timer=null;}
+    if(!motionOff()&&!document.hidden)timer=setInterval(function(){show(index+1);},5500);
   }
-  function select(n){userPaused=true;show(n);refresh();}
-  tabs.forEach(function(tab,i){tab.addEventListener("click",function(){select(i);});});
-  root.querySelector("[data-hero-prev]").addEventListener("click",function(){select(index-1);});
-  root.querySelector("[data-hero-next]").addEventListener("click",function(){select(index+1);});
-  toggle.addEventListener("click",function(){userPaused=!userPaused;refresh();});
-  root.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;refresh();}});
-  root.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;refresh();}});
-  root.addEventListener("focusin",function(e){if(controls.contains(e.target)&&e.target!==toggle){userPaused=true;refresh();}});
   document.addEventListener("visibilitychange",refresh);
   if(reduce.addEventListener)reduce.addEventListener("change",refresh);
+  else if(reduce.addListener)reduce.addListener(refresh);
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
-  show(0);controls.hidden=false;refresh();
+  show(0);refresh();
 })();
